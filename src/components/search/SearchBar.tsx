@@ -11,7 +11,20 @@ import { Button, Icon, Popover, RangeCalendar, Stepper } from '@/components/ui'
  * Search bar: Where (autocomplete), Check in, Check out, Guests.
  * "Search stays" goes to /search with the query in the URL.
  */
-export function SearchBar({ initial, onDone, className, autoFocus }: { initial: TripQuery; onDone?: () => void; className?: string; autoFocus?: boolean }) {
+export function SearchBar({
+  initial,
+  onDone,
+  className,
+  autoFocus,
+  stacked,
+}: {
+  initial: TripQuery
+  onDone?: () => void
+  className?: string
+  autoFocus?: boolean
+  /** One field per row, panels open in the flow. For the search modal. */
+  stacked?: boolean
+}) {
   const nav = useNavigate()
   const [location, setLocation] = useState(initial.location)
   const [range, setRange] = useState<{ checkIn?: string; checkOut?: string }>({ checkIn: initial.checkIn, checkOut: initial.checkOut })
@@ -30,20 +43,22 @@ export function SearchBar({ initial, onDone, className, autoFocus }: { initial: 
       role="search"
       aria-label="Search stays"
       className={cn(
-        'grid grid-cols-1 rounded-md border border-ink bg-white sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_auto]',
+        'grid grid-cols-1 rounded-md border border-ink bg-white',
+        !stacked && 'sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_auto]',
         className,
       )}
     >
-      <WhereField value={location} onChange={setLocation} autoFocus={autoFocus} />
+      <WhereField value={location} onChange={setLocation} autoFocus={autoFocus} inline={stacked} />
       <Popover
         open={datesOpen}
         onOpenChange={setDatesOpen}
         label="Pick dates"
-        wrapperClassName="sm:col-span-2 lg:col-span-2"
+        inline={stacked}
+        wrapperClassName={stacked ? undefined : 'sm:col-span-2 lg:col-span-2'}
         className="w-[min(92vw,720px)] p-5"
         trigger={({ toggle, open, id }) => (
-          <div className="grid h-full grid-cols-2 border-t border-hairline lg:border-t-0">
-            <SegButton label="Check in" value={range.checkIn ? fmtDate(range.checkIn) : 'Add date'} empty={!range.checkIn} onClick={toggle} expanded={open} controls={id} className="lg:border-l" />
+          <div className={cn('grid grid-cols-2 border-t border-hairline', !stacked && 'h-full lg:border-t-0')}>
+            <SegButton label="Check in" value={range.checkIn ? fmtDate(range.checkIn) : 'Add date'} empty={!range.checkIn} onClick={toggle} expanded={open} controls={id} className={stacked ? undefined : 'lg:border-l'} />
             <SegButton label="Check out" value={range.checkOut ? fmtDate(range.checkOut) : 'Add date'} empty={!range.checkOut} onClick={toggle} expanded={open} controls={id} className="border-l" />
           </div>
         )}
@@ -58,9 +73,11 @@ export function SearchBar({ initial, onDone, className, autoFocus }: { initial: 
           </div>
         )}
       </Popover>
-      <div className="flex items-stretch border-t border-hairline sm:col-span-2 lg:col-span-1 lg:border-t-0 lg:border-l">
+      <div className={cn('flex flex-col items-stretch border-t border-hairline', !stacked && 'sm:col-span-2 lg:col-span-1 lg:border-t-0 lg:border-l')}>
         <Popover
           label="Guests"
+          inline={stacked}
+          wrapperClassName={stacked ? undefined : 'flex flex-1 flex-col'}
           align="right"
           className="w-[min(92vw,360px)] px-5 py-2"
           trigger={({ toggle, open, id }) => (
@@ -70,8 +87,8 @@ export function SearchBar({ initial, onDone, className, autoFocus }: { initial: 
           <GuestPicker value={guests} onChange={setGuests} />
         </Popover>
       </div>
-      <div className="flex items-center border-t border-hairline p-1.5 sm:col-span-2 lg:col-span-1 lg:border-t-0">
-        <Button type="submit" size="lg" icon="search" className="w-full lg:w-auto">
+      <div className={cn('flex items-center border-t border-hairline p-1.5', !stacked && 'sm:col-span-2 lg:col-span-1 lg:border-t-0')}>
+        <Button type="submit" size="lg" icon="search" className={cn('w-full', !stacked && 'lg:w-auto')}>
           Search stays
         </Button>
       </div>
@@ -87,7 +104,7 @@ function SegButton({ label, value, empty, onClick, expanded, controls, className
       aria-expanded={expanded}
       aria-controls={expanded ? controls : undefined}
       aria-haspopup="dialog"
-      className={cn('flex h-full min-h-14 w-full flex-col justify-center border-hairline px-4 py-2 text-left transition-colors hover:bg-stone/60', className)}
+      className={cn('flex min-h-14 w-full flex-col justify-center border-hairline px-4 py-2 text-left transition-colors hover:bg-stone/60', className)}
     >
       <span className="text-[12px] font-semibold text-ink-2">{label}</span>
       <span className={cn('truncate text-[15px] font-medium', empty ? 'text-muted' : 'text-ink')}>{value}</span>
@@ -95,7 +112,7 @@ function SegButton({ label, value, empty, onClick, expanded, controls, className
   )
 }
 
-function WhereField({ value, onChange, autoFocus }: { value: string; onChange: (v: string) => void; autoFocus?: boolean }) {
+function WhereField({ value, onChange, autoFocus, inline }: { value: string; onChange: (v: string) => void; autoFocus?: boolean; inline?: boolean }) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(-1)
   const { data = [] } = useDestinations(value)
@@ -105,9 +122,10 @@ function WhereField({ value, onChange, autoFocus }: { value: string; onChange: (
     const h = (e: MouseEvent) => {
       if (box.current && !box.current.contains(e.target as Node)) setOpen(false)
     }
-    document.addEventListener('mousedown', h)
-    return () => document.removeEventListener('mousedown', h)
-  }, [])
+    const ev = inline ? 'click' : 'mousedown'
+    document.addEventListener(ev, h)
+    return () => document.removeEventListener(ev, h)
+  }, [inline])
   const list = data.filter((d) => d.name.toLowerCase() !== value.toLowerCase())
   return (
     <div ref={box} className="relative flex min-h-14 flex-col justify-center px-4 py-2 transition-colors focus-within:bg-stone/40 hover:bg-stone/60">
@@ -141,7 +159,7 @@ function WhereField({ value, onChange, autoFocus }: { value: string; onChange: (
         className="w-full bg-transparent text-[15px] font-medium text-ink placeholder:text-muted focus:outline-none"
       />
       {open && list.length > 0 ? (
-        <ul id={`${id}-list`} role="listbox" className="animate-scale-in absolute left-0 top-full z-40 mt-1 w-full min-w-64 rounded-md border border-hairline bg-white p-1.5 shadow-[0_16px_40px_-8px_rgba(28,37,65,0.25)]">
+        <ul id={`${id}-list`} role="listbox" className={cn(inline ? 'animate-fade-up -mx-4 mt-2 border-t border-hairline bg-white p-1.5' : 'animate-scale-in absolute left-0 top-full z-40 mt-1 w-full min-w-64 rounded-md border border-hairline bg-white p-1.5 shadow-[0_16px_40px_-8px_rgba(28,37,65,0.25)]')}>
           {list.map((d, i) => (
             <li
               key={d.name}

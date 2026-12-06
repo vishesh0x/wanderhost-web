@@ -104,6 +104,7 @@ export function Popover({
   onOpenChange,
   label,
   wrapperClassName,
+  inline,
 }: {
   trigger: (p: { open: boolean; toggle: () => void; id: string }) => ReactNode
   children: ReactNode | ((close: () => void) => ReactNode)
@@ -114,6 +115,8 @@ export function Popover({
   label?: string
   /** Class for the outer box, for example a grid column span. */
   wrapperClassName?: string
+  /** Show the panel in the page flow, under the trigger. Use inside a modal, where an absolute panel is cut off. */
+  inline?: boolean
 }) {
   const [inner, setInner] = useState(false)
   const open = openProp ?? inner
@@ -132,13 +135,16 @@ export function Popover({
         ;(ref.current?.querySelector('[aria-expanded]') as HTMLElement | null)?.focus()
       }
     }
-    document.addEventListener('mousedown', onDown)
+    // An inline panel changes the layout when it closes. Close on click (after
+    // the target got its click), not on mousedown, so the click is not lost.
+    const ev = inline ? 'click' : 'mousedown'
+    document.addEventListener(ev, onDown)
     document.addEventListener('keydown', onKey)
     return () => {
-      document.removeEventListener('mousedown', onDown)
+      document.removeEventListener(ev, onDown)
       document.removeEventListener('keydown', onKey)
     }
-  }, [open, set])
+  }, [open, set, inline])
 
   const close = () => set(false)
   return (
@@ -150,9 +156,13 @@ export function Popover({
           role="dialog"
           aria-label={label}
           className={cn(
-            'animate-scale-in absolute z-40 mt-2 rounded-md border border-hairline bg-white p-2 shadow-[0_16px_40px_-8px_rgba(28,37,65,0.25)]',
-            align === 'right' ? 'right-0' : align === 'center' ? 'left-1/2 -translate-x-1/2' : 'left-0',
-            className,
+            inline
+              ? 'animate-fade-up relative w-full border-t border-hairline bg-white p-2'
+              : cn(
+                  'animate-scale-in absolute z-40 mt-2 rounded-md border border-hairline bg-white p-2 shadow-[0_16px_40px_-8px_rgba(28,37,65,0.25)]',
+                  align === 'right' ? 'right-0' : align === 'center' ? 'left-1/2 -translate-x-1/2' : 'left-0',
+                ),
+            inline ? className?.replace(/\bw-\[[^\]]+\]/g, '') : className,
           )}
         >
           {typeof children === 'function' ? children(close) : children}

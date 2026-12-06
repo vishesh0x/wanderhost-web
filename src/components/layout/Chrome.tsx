@@ -70,8 +70,8 @@ export function GuestHeader({ showSearch = true }: { showSearch?: boolean }) {
           )}
         </nav>
       </div>
-      <Modal open={searchOpen} onClose={() => setSearchOpen(false)} title="Search stays" size="xl">
-        <SearchBar initial={trip} onDone={() => setSearchOpen(false)} autoFocus />
+      <Modal open={searchOpen} onClose={() => setSearchOpen(false)} title="Search stays" size="lg">
+        <SearchBar initial={trip} onDone={() => setSearchOpen(false)} autoFocus stacked />
       </Modal>
     </header>
   )
