@@ -161,10 +161,10 @@ export function PhotosStep() {
     >
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <span className={cn('text-number text-[40px] leading-none', need > 0 ? 'text-warning' : 'text-success')}>
-          {ready.length} of {PHOTO_RULES.min}
+          {ready.length} {ready.length === 1 ? 'photo' : 'photos'}
         </span>
         <span className="text-[15px] text-ink-2" aria-live="polite">
-          {need > 0 ? `You need ${need} more ${need === 1 ? 'photo' : 'photos'}.` : `Enough to send for review. You can add up to ${PHOTO_RULES.max}.`}
+          {need > 0 ? `You need ${need} more. Add ${PHOTO_RULES.min} photos or more.` : `Enough to send for review. You can add up to ${PHOTO_RULES.max}.`}
         </span>
       </div>
       {f.errors.photos ? (

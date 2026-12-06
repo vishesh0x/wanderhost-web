@@ -189,6 +189,15 @@ export function RequireHost({ children }: { children?: ReactNode }) {
 export function RequireAdmin({ children }: { children?: ReactNode }) {
   const { user, loading } = useAuth()
   if (loading) return <PageLoader />
-  if (!user?.roles.includes('ADMIN')) return <NotFoundPage />
+  if (!user?.roles.includes('ADMIN'))
+    return (
+      <div className="flex min-h-dvh flex-col">
+        <GuestHeader />
+        <main id="main" className="flex-1">
+          <NotFoundPage />
+        </main>
+        <Footer />
+      </div>
+    )
   return <>{children ?? <Outlet />}</>
 }

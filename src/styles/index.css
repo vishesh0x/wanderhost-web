@@ -87,6 +87,19 @@
   }
 }
 
+/* Scroll cue: a soft shadow shows at an edge when more content is there.
+   Applies to tables and tab rows that scroll sideways on small screens. */
+@layer components {
+  .overflow-x-auto {
+    background:
+      linear-gradient(to right, #fff 30%, rgba(255, 255, 255, 0)) left center / 40px 100% no-repeat local,
+      linear-gradient(to left, #fff 30%, rgba(255, 255, 255, 0)) right center / 40px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(28, 37, 65, 0.16), transparent) left center / 14px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(28, 37, 65, 0.16), transparent) right center / 14px 100% no-repeat scroll;
+    scrollbar-width: thin;
+  }
+}
+
 @utility font-display {
   font-family: var(--font-display);
   font-stretch: 78%;
