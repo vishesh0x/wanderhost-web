@@ -93,8 +93,12 @@
   letter-spacing: -0.01em;
 }
 
+/* Schibsted Grotesk spaces the comma and dot too wide with tabular-nums,
+   so small text keeps proportional lining figures. Big numbers use
+   text-number (Anybody), which keeps tabular figures. */
 @utility tabular {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'tnum' 0;
 }
 
 /* Title sizes from brand/Type, made fluid for small screens. */

@@ -4,8 +4,8 @@ import { useQueryClient } from '@tanstack/react-query'
 import { cn } from '@/lib/cn'
 import { useAuth } from '@/auth/AuthContext'
 import { readTrip, tripSummary } from '@/lib/searchState'
-import { api } from '@/api/client'
-import { Avatar, Button, Icon, Logo, Modal, Popover, useToast } from '@/components/ui'
+import { api, onSlowChange } from '@/api/client'
+import { Avatar, Button, Icon, Logo, Modal, Popover, Spinner, useToast } from '@/components/ui'
 import { SearchBar } from '@/components/search/SearchBar'
 
 /* ------------------------------------------------------------------ */
@@ -20,7 +20,7 @@ export function GuestHeader({ showSearch = true }: { showSearch?: boolean }) {
 
   return (
     <header className="sticky top-0 z-30 border-b border-hairline bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-      <div className="mx-auto flex min-h-16 max-w-[1280px] items-center justify-between gap-3 px-4 py-2 sm:px-8">
+      <div className="mx-auto flex min-h-16 max-w-[1280px] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2 sm:px-8 md:flex-nowrap">
         <Link to="/" aria-label="WanderHost home" className="flex min-h-11 items-center rounded-sm">
           <Logo />
         </Link>
@@ -326,5 +326,38 @@ export function SideMenu({ title, groups, footer }: { title: string; groups: { l
         {footer ? <div className="mt-4 border-t border-white/10 pt-4">{footer}</div> : null}
       </aside>
     </>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Demo notice: this is a portfolio project, not a real service.        */
+/* ------------------------------------------------------------------ */
+
+export function DemoBar() {
+  return (
+    <div className="bg-marigold-soft text-ink print:hidden">
+      <p className="mx-auto flex max-w-[1280px] items-center justify-center gap-2 px-4 py-1.5 text-center text-[13px] leading-snug sm:px-8">
+        <Icon name="info" size={14} className="hidden sm:block" />
+        <span>
+          <strong className="font-semibold">Project demo.</strong> No real bookings or payments. Sample data only.{' '}
+          <a href="https://github.com/vishesh0x/wanderhost-web" className="font-semibold underline underline-offset-2" target="_blank" rel="noreferrer">
+            See the code
+          </a>
+        </span>
+      </p>
+    </div>
+  )
+}
+
+/** Shows when a request takes more than 8 s (for example, the backend wakes up). */
+export function SlowNetworkNotice() {
+  const [slow, setSlow] = useState(false)
+  useEffect(() => onSlowChange(setSlow), [])
+  if (!slow) return null
+  return (
+    <div role="status" className="animate-fade-up fixed inset-x-0 top-3 z-[70] mx-auto flex w-fit max-w-[calc(100%-2rem)] items-center gap-2.5 rounded-md bg-ink px-4 py-2.5 text-[14px] text-white shadow-lg">
+      <Spinner size={16} className="text-marigold" />
+      This takes longer than usual. The server may be waking up. This can take up to a minute.
+    </div>
   )
 }

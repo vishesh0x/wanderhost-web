@@ -94,7 +94,7 @@ export const bookings: Booking[] = [
   booking({ stayId: 'french-quarter', guestId: 'u-arjun', inDays: 20, nights: 4, guests: g(4), status: 'CANCELLED_BY_GUEST', createdDaysAgo: 30 }),
   booking({ stayId: 'alleppey-houseboat', guestId: 'u-arjun', inDays: 50, nights: 2, guests: g(2), status: 'DECLINED', createdDaysAgo: 8 }),
   // Meera's reservations (host view)
-  booking({ stayId: 'casa-azul', guestId: 'u-rohan', inDays: 12, nights: 4, guests: g(4), status: 'REQUESTED', message: 'We are two couples from Pune. Can we use the pool in the evening?', createdDaysAgo: 0, replyInHours: 17 }),
+  booking({ stayId: 'casa-azul', guestId: 'u-rohan', inDays: 8, nights: 4, guests: g(4), status: 'REQUESTED', message: 'We are two couples from Pune. Can we use the pool in the evening?', createdDaysAgo: 0, replyInHours: 17 }),
   booking({ stayId: 'riverside-studio', guestId: 'u-sara', inDays: 20, nights: 2, guests: g(1), status: 'REQUESTED', message: 'I come for a yoga course at Tapovan. Can I check in at 12:00?', createdDaysAgo: 0, replyInHours: 22 }),
   booking({ stayId: 'casa-azul', guestId: 'u-anika', inDays: 0, nights: 3, guests: g(2), status: 'CONFIRMED', message: 'Arriving from Bengaluru on the morning flight.', createdDaysAgo: 21 }),
   booking({ stayId: 'riverside-studio', guestId: 'u-dev', inDays: -4, nights: 4, guests: g(1), status: 'CONFIRMED', createdDaysAgo: 30 }),

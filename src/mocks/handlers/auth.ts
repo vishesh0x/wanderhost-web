@@ -76,6 +76,16 @@ export const authHandlers = [
     return HttpResponse.json({ ok: true })
   }),
 
+  /** Check a link before the user types. Demo tokens: "expired" and "used". Used by the reset page. */
+  http.get('/api/auth/token-status', async ({ request }) => {
+    await wait(120, 260)
+    const token = new URL(request.url).searchParams.get('token') ?? ''
+    if (!token) return problem(410, 'TOKEN_EXPIRED', 'This link has expired')
+    if (token === 'expired') return problem(410, 'TOKEN_EXPIRED', 'This link has expired')
+    if (token === 'used') return problem(409, 'TOKEN_USED', 'This link was used')
+    return HttpResponse.json({ ok: true })
+  }),
+
   http.post('/api/auth/resend-verification', async () => {
     await wait()
     return new HttpResponse(null, { status: 204 })

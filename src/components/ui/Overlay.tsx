@@ -103,6 +103,7 @@ export function Popover({
   open: openProp,
   onOpenChange,
   label,
+  wrapperClassName,
 }: {
   trigger: (p: { open: boolean; toggle: () => void; id: string }) => ReactNode
   children: ReactNode | ((close: () => void) => ReactNode)
@@ -111,6 +112,8 @@ export function Popover({
   open?: boolean
   onOpenChange?: (v: boolean) => void
   label?: string
+  /** Class for the outer box, for example a grid column span. */
+  wrapperClassName?: string
 }) {
   const [inner, setInner] = useState(false)
   const open = openProp ?? inner
@@ -139,7 +142,7 @@ export function Popover({
 
   const close = () => set(false)
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className={cn('relative', wrapperClassName)}>
       {trigger({ open, toggle: () => set(!open), id })}
       {open ? (
         <div

@@ -31,6 +31,9 @@ async function enableMocks() {
   await worker.start({ onUnhandledFrame: 'bypass', quiet: true, serviceWorker: { url: `${import.meta.env.BASE_URL}mockServiceWorker.js` } })
 }
 
+// React adds its own head tags per page; drop the static ones from the HTML file.
+document.querySelectorAll('[data-prerender]').forEach((el) => el.remove())
+
 enableMocks().then(() => {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>

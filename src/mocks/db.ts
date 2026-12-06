@@ -31,7 +31,7 @@ export interface DB {
 }
 
 const KEY = 'wh.mockdb'
-const VERSION = 3
+const VERSION = 4
 
 function seed(): DB {
   const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x))

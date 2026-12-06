@@ -57,6 +57,28 @@ export function onUnauthorized(fn: Listener) {
   return () => unauthorizedListeners.delete(fn)
 }
 
+/* Slow requests: the free Render plan sleeps, and the first call can take 30–60 s. */
+const SLOW_MS = 8000
+let slowCount = 0
+const slowListeners = new Set<(slow: boolean) => void>()
+export function onSlowChange(fn: (slow: boolean) => void) {
+  slowListeners.add(fn)
+  return () => {
+    slowListeners.delete(fn)
+  }
+}
+function trackSlow<T>(p: Promise<T>): Promise<T> {
+  let marked = false
+  const timer = setTimeout(() => {
+    marked = true
+    if (++slowCount === 1) slowListeners.forEach((fn) => fn(true))
+  }, SLOW_MS)
+  return p.finally(() => {
+    clearTimeout(timer)
+    if (marked && --slowCount === 0) slowListeners.forEach((fn) => fn(false))
+  })
+}
+
 export interface RequestOptions extends Omit<RequestInit, 'body'> {
   body?: unknown
   query?: Record<string, string | number | boolean | undefined | null | string[]>
@@ -88,11 +110,13 @@ export async function api<T>(path: string, opts: RequestOptions = {}): Promise<T
 
   let res: Response
   try {
-    res = await fetch(`${API_BASE}${path}${buildQuery(query)}`, {
-      ...rest,
-      headers: h,
-      body: body === undefined ? undefined : JSON.stringify(body),
-    })
+    res = await trackSlow(
+      fetch(`${API_BASE}${path}${buildQuery(query)}`, {
+        ...rest,
+        headers: h,
+        body: body === undefined ? undefined : JSON.stringify(body),
+      }),
+    )
   } catch {
     throw new ApiError({ title: 'Network error', status: 0, code: 'NETWORK', detail: 'We could not reach WanderHost. Check your connection.' })
   }

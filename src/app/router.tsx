@@ -1,12 +1,14 @@
 import { lazy } from 'react'
 import { createBrowserRouter, Navigate, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { AuthLayout, FocusLayout, GuestLayout, RequireAdmin, RequireAuth, RequireHost } from '@/components/layout/Layouts'
-import { OfflineBanner } from '@/components/layout/Chrome'
+import { DemoBar, OfflineBanner, SlowNetworkNotice } from '@/components/layout/Chrome'
 import { AuthProvider } from '@/auth/AuthContext'
+import { RouteSeo } from '@/seo/RouteSeo'
 import { ErrorBoundary } from '@/pages/system/QueryState'
 import NotFoundPage from '@/pages/system/NotFoundPage'
 import NoAccessPage from '@/pages/system/NoAccessPage'
 import ServerErrorPage from '@/pages/system/ServerErrorPage'
+import LegalPage from '@/pages/system/LegalPage'
 
 /**
  * Routes from plan/RouteMap. A modal has the route of the page under it,
@@ -61,7 +63,10 @@ function Root() {
   const loc = useLocation()
   return (
     <AuthProvider>
+      <RouteSeo />
+      <DemoBar />
       <OfflineBanner />
+      <SlowNetworkNotice />
       <ErrorBoundary resetKey={loc.pathname}>
         <Outlet />
       </ErrorBoundary>
@@ -94,6 +99,8 @@ export const router = createBrowserRouter([
               { path: '/account', element: <AccountPage /> },
             ],
           },
+          { path: '/terms', element: <LegalPage kind="terms" /> },
+          { path: '/privacy', element: <LegalPage kind="privacy" /> },
           { path: '/403', element: <NoAccessPage /> },
           { path: '/404', element: <NotFoundPage /> },
           { path: '/500', element: <ServerErrorPage /> },

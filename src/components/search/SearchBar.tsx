@@ -39,9 +39,10 @@ export function SearchBar({ initial, onDone, className, autoFocus }: { initial: 
         open={datesOpen}
         onOpenChange={setDatesOpen}
         label="Pick dates"
+        wrapperClassName="sm:col-span-2 lg:col-span-2"
         className="w-[min(92vw,720px)] p-5"
         trigger={({ toggle, open, id }) => (
-          <div className="grid grid-cols-2 border-t border-hairline sm:col-span-2 sm:border-t lg:col-span-2 lg:border-t-0">
+          <div className="grid h-full grid-cols-2 border-t border-hairline lg:border-t-0">
             <SegButton label="Check in" value={range.checkIn ? fmtDate(range.checkIn) : 'Add date'} empty={!range.checkIn} onClick={toggle} expanded={open} controls={id} className="lg:border-l" />
             <SegButton label="Check out" value={range.checkOut ? fmtDate(range.checkOut) : 'Add date'} empty={!range.checkOut} onClick={toggle} expanded={open} controls={id} className="border-l" />
           </div>

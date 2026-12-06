@@ -1,0 +1,3 @@
+# WanderHost email templates
+
+These seven files are standalone, email-client-safe HTML templates: tables, inline styles, 600 px wide, system fonts, no JavaScript. The sample text inside each `th:text` span is the preview text, so you can open a file in a browser and see it with sample data. Copy the files to `src/main/resources/templates/email/` in the Spring Boot project and fill the `${...}` placeholders (for example `bookingId`, `firstName`, `hostFirstName`, `link`, `lines[i].label`) from the mail service with Thymeleaf. How to send them through Resend, Brevo or Mailjet from Spring is in [docs/email.md](../docs/email.md).

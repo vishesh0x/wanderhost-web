@@ -62,7 +62,15 @@ export const guestHandlers = [
     if (!datesFree(s, body.checkIn, body.checkOut))
       return problem(409, 'DATES_TAKEN', 'These dates were just booked', { suggestions: suggestDates(s, body.checkIn, body.checkOut, count) })
     const quote = computeQuote(s, body.checkIn, body.checkOut, count)
-    if (body.expectedTotal && body.expectedTotal !== quote.total && !body.acceptNewTotal)
+    // Demo: a card that ends in 0119 shows the "price changed" step. The new total is 1,287 higher.
+    const demoRise = (body.cardNumber ?? '').replace(/\D/g, '').endsWith('0119') ? 1287 : 0
+    if (demoRise) {
+      if (!body.acceptNewTotal)
+        return problem(409, 'PRICE_CHANGED', 'The price changed', { oldTotal: quote.total, newTotal: quote.total + demoRise })
+      quote.lines.splice(quote.lines.length - 2, 0, { label: 'Host changed the weekend rate', amount: demoRise, kind: 'fee' })
+      quote.total += demoRise
+    }
+    if (!demoRise && body.expectedTotal && body.expectedTotal !== quote.total && !body.acceptNewTotal)
       return problem(409, 'PRICE_CHANGED', 'The price changed', { oldTotal: body.expectedTotal, newTotal: quote.total })
     const digits = (body.cardNumber ?? '').replace(/\D/g, '')
     if (body.method === 'CARD' && digits.endsWith('0002'))
@@ -170,14 +178,14 @@ export const guestHandlers = [
     await wait(500, 900)
     const g = requireUser(request)
     if (g.error) return g.error
-    const body = (await request.json()) as { bookingId: string; rating: number; ratings: RatingBreakdown; text: string; privateNote?: string }
+    const body = (await request.json()) as { bookingId: string; rating: number; ratings: Partial<RatingBreakdown>; text: string; privateNote?: string }
     const b = db.bookings.find((x) => x.id === body.bookingId && x.guestId === g.user.id)
     if (!b) return problem(404, 'NOT_FOUND', 'We cannot find this trip')
     if (b.status !== 'COMPLETED' || b.reviewStatus !== 'ELIGIBLE') return problem(409, 'REVIEW_NOT_ALLOWED', 'You cannot review this stay')
     if ((body.text ?? '').trim().length < 50)
       return problem(422, 'VALIDATION', 'Check the form', { errors: [{ field: 'text', message: 'Write at least 50 characters.' }] })
     b.reviewStatus = 'PUBLISHED'
-    db.reviews.unshift({ id: nextId('r-'), stayId: b.stayId, bookingId: b.id, authorName: g.user.firstName, authorId: g.user.id, date: today(), rating: body.rating, ratings: body.ratings, text: body.text.trim(), status: 'PUBLISHED' })
+    db.reviews.unshift({ id: nextId('r-'), stayId: b.stayId, bookingId: b.id, authorName: g.user.firstName, authorId: g.user.id, date: today(), rating: body.rating, ratings: Object.keys(body.ratings ?? {}).length === 6 ? (body.ratings as RatingBreakdown) : undefined, text: body.text.trim(), status: 'PUBLISHED' })
     const s = db.stays.find((x) => x.id === b.stayId)!
     s.rating = s.rating ? Math.round(((s.rating * s.reviewCount + body.rating) / (s.reviewCount + 1)) * 100) / 100 : body.rating
     s.reviewCount += 1

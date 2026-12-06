@@ -1,0 +1,17 @@
+# WanderHost is a portfolio project, not a real booking service.
+User-agent: *
+Allow: /
+Disallow: /book/
+Disallow: /trips
+Disallow: /account
+Disallow: /host$
+Disallow: /host/
+Disallow: /admin
+Disallow: /become-a-host
+Disallow: /login
+Disallow: /signup
+Disallow: /verify-email
+Disallow: /forgot-password
+Disallow: /reset-password
+
+Sitemap: https://wh.visheshraghuvanshi.in/sitemap.xml

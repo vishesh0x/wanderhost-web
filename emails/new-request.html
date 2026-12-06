@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light only">
+<title th:text="${subject}">New request from a guest</title>
+</head>
+<body style="margin:0;padding:0;background-color:#efece6;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#efece6;font-size:1px;line-height:1px;">A guest asks to book your stay. Reply in 24 hours.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#efece6;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;border-radius:4px;">
+  <tr><td style="padding:24px 32px 18px 32px;border-bottom:1px solid #dcd8cf;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td align="left" valign="bottom" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="width:36px;height:3px;line-height:3px;font-size:3px;background-color:#e8a33d;border-radius:2px;">&nbsp;</td></tr></table>
+        <a href="https://wanderhost.in" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:22px;font-weight:800;color:#1c2541;text-decoration:none;letter-spacing:-0.3px;line-height:28px;">WanderHost</a>
+      </td>
+      <td align="right" valign="bottom" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:16px;color:#5c6175;">Subject: <span th:text="${subject}">New request from a guest</span></td>
+    </tr></table>
+  </td></tr>
+  <tr><td style="padding:28px 32px 8px 32px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
+    <p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#7a4a05;"><span style="color:#7a4a05;font-size:10px;vertical-align:middle;">&#9679;</span>&nbsp;Needs your reply</p>
+    <h1 style="margin:0 0 16px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:34px;line-height:38px;font-weight:800;color:#1c2541;letter-spacing:-0.5px;"><span th:text="${guestName}">Rohan Mehta</span> wants to stay</h1>
+    <p style="margin:0 0 24px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:25px;color:#4a4f63;">Hi <span th:text="${hostFirstName}">Meera</span>, a guest sent a request. Accept or decline before the reply time. If you do not reply, the request expires and the guest pays nothing.</p>
+  </td></tr>
+<tr><td style="padding:0 32px 8px 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #dcd8cf;">
+<tr><th scope="row" align="left" width="30%" style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:400;color:#5c6175;vertical-align:top;">Guest</th><td style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#1c2541;"><span th:text="${guestName}">Rohan Mehta</span></td></tr>
+<tr><th scope="row" align="left" width="30%" style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:400;color:#5c6175;vertical-align:top;">Stay</th><td style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#1c2541;"><span th:text="${stayTitle}">Casa Azul, villa with plunge pool</span></td></tr>
+<tr><th scope="row" align="left" width="30%" style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:400;color:#5c6175;vertical-align:top;">Dates</th><td style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#1c2541;"><span th:text="${dates}">12 to 16 Jan 2027</span></td></tr>
+<tr><th scope="row" align="left" width="30%" style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:400;color:#5c6175;vertical-align:top;">You get</th><td style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#1c2541;"><span th:text="${payout}">&#8377;31,800</span></td></tr>
+<tr><th scope="row" align="left" width="30%" style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:400;color:#5c6175;vertical-align:top;">Reply by</th><td style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#1c2541;"><span th:text="${replyBy}">18:00 on Mon 7 Dec</span></td></tr>
+</table></td></tr>
+
+  <tr><td style="padding:8px 32px 32px 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td align="center" bgcolor="#1c2541" style="background-color:#1c2541;border-radius:6px;">
+        <a th:href="${link}" href="https://wanderhost.in/trips" style="display:block;padding:16px 24px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:20px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:6px;">Open the request</a>
+      </td>
+    </tr></table>
+  </td></tr>
+  <tr><td style="background-color:#1c2541;padding:20px 32px;border-radius:0 0 4px 4px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:20px;color:#c9cedf;">
+    WanderHost, Bengaluru. You get this email because you host a stay on WanderHost.<br>
+    Questions? Reply to this email.<br>
+    WanderHost is a portfolio project. No real bookings or payments.
+  </td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

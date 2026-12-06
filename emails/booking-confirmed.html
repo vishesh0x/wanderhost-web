@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light only">
+<title th:text="${subject}">Your trip to Assagao is booked</title>
+</head>
+<body style="margin:0;padding:0;background-color:#efece6;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#efece6;font-size:1px;line-height:1px;">Meera knows you are coming. Booking WH-48213 is confirmed.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#efece6;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;border-radius:4px;">
+  <tr><td style="padding:24px 32px 18px 32px;border-bottom:1px solid #dcd8cf;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td align="left" valign="bottom" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="width:36px;height:3px;line-height:3px;font-size:3px;background-color:#e8a33d;border-radius:2px;">&nbsp;</td></tr></table>
+        <a href="https://wanderhost.in" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:22px;font-weight:800;color:#1c2541;text-decoration:none;letter-spacing:-0.3px;line-height:28px;">WanderHost</a>
+      </td>
+      <td align="right" valign="bottom" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:16px;color:#5c6175;">Subject: <span th:text="${subject}">Your trip to Assagao is booked</span></td>
+    </tr></table>
+  </td></tr>
+  <tr><td style="padding:28px 32px 8px 32px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
+    <p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#1f6b4a;"><span style="color:#1f6b4a;font-size:10px;vertical-align:middle;">&#9679;</span>&nbsp;Confirmed</p>
+    <h1 style="margin:0 0 16px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:34px;line-height:38px;font-weight:800;color:#1c2541;letter-spacing:-0.5px;">You are going to <span th:text="${place}">Assagao</span>, <span th:text="${dateRangeText}">12 to 19 Jan</span></h1>
+    <p style="margin:0 0 24px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:25px;color:#4a4f63;"><span th:text="${hostFirstName}">Meera</span> knows you are coming. We send the address and the lockbox code on <span th:text="${detailsDate}">10 January</span>.</p>
+  </td></tr>
+<tr><td style="padding:0 32px 8px 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #dcd8cf;">
+<tr><th scope="row" align="left" width="30%" style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:400;color:#5c6175;vertical-align:top;">Booking</th><td style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#1c2541;"><span th:text="${bookingId}">WH-48213</span></td></tr>
+<tr><th scope="row" align="left" width="30%" style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:400;color:#5c6175;vertical-align:top;">Check in</th><td style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#1c2541;"><span th:text="${checkInText}">Tue 12 Jan 2027, after 14:00</span></td></tr>
+<tr><th scope="row" align="left" width="30%" style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:400;color:#5c6175;vertical-align:top;">Check out</th><td style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#1c2541;"><span th:text="${checkOutText}">Tue 19 Jan 2027, before 11:00</span></td></tr>
+<tr><th scope="row" align="left" width="30%" style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:400;color:#5c6175;vertical-align:top;">Guests</th><td style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#1c2541;"><span th:text="${guestsText}">3 adults</span></td></tr>
+<tr><th scope="row" align="left" width="30%" style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:400;color:#5c6175;vertical-align:top;">Host</th><td style="padding:10px 0;border-bottom:1px solid #dcd8cf;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#1c2541;"><span th:text="${hostLine}">Meera, replies in about 1 hour</span></td></tr>
+</table></td></tr>
+<tr><td style="padding:16px 32px 8px 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="150" valign="bottom" bgcolor="#b8c2cf" style="background-color:#b8c2cf;border-radius:3px;height:150px;padding:0 12px 10px 12px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:16px;color:#3a4057;"><span th:text="${stayTitle}">Casa Azul</span></td></tr></table></td></tr>
+<tr><td style="padding:12px 32px 8px 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td style="padding:5px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#4a4f63;border-bottom:1px dotted #b9b4a8;" th:text="${lines[0].label}">&#8377;6,400 &times; 7 nights</td><td align="right" style="padding:5px 0 5px 12px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#1c2541;white-space:nowrap;border-bottom:1px dotted #b9b4a8;" th:text="${lines[0].amount}">&#8377;44,800</td></tr>
+<tr><td style="padding:5px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#4a4f63;border-bottom:1px dotted #b9b4a8;" th:text="${lines[1].label}">Weekly discount, 10%</td><td align="right" style="padding:5px 0 5px 12px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#1f6b4a;white-space:nowrap;border-bottom:1px dotted #b9b4a8;" th:text="${lines[1].amount}">&minus;&#8377;4,480</td></tr>
+<tr><td style="padding:5px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#4a4f63;border-bottom:1px dotted #b9b4a8;" th:text="${lines[2].label}">Cleaning fee</td><td align="right" style="padding:5px 0 5px 12px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#1c2541;white-space:nowrap;border-bottom:1px dotted #b9b4a8;" th:text="${lines[2].amount}">&#8377;1,200</td></tr>
+<tr><td style="padding:5px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#4a4f63;border-bottom:1px dotted #b9b4a8;" th:text="${lines[3].label}">Extra guest, 1 &times; 7 nights &times; &#8377;500</td><td align="right" style="padding:5px 0 5px 12px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#1c2541;white-space:nowrap;border-bottom:1px dotted #b9b4a8;" th:text="${lines[3].amount}">&#8377;3,500</td></tr>
+<tr><td style="padding:5px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#4a4f63;border-bottom:1px dotted #b9b4a8;" th:text="${lines[4].label}">Service fee</td><td align="right" style="padding:5px 0 5px 12px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#1c2541;white-space:nowrap;border-bottom:1px dotted #b9b4a8;" th:text="${lines[4].amount}">&#8377;2,701</td></tr>
+<tr><td style="padding:5px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#4a4f63;border-bottom:1px dotted #b9b4a8;" th:text="${lines[5].label}">GST, 12%</td><td align="right" style="padding:5px 0 5px 12px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#1c2541;white-space:nowrap;border-bottom:1px dotted #b9b4a8;" th:text="${lines[5].amount}">&#8377;5,402</td></tr>
+</table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;border-top:2px solid #1c2541;"><tr><td style="padding:14px 0 0 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;font-weight:700;color:#1c2541;">Paid</td><td align="right" style="padding:10px 0 0 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:32px;line-height:36px;font-weight:800;color:#1c2541;letter-spacing:-0.5px;" th:text="${totalPaid}">&#8377;53,123</td></tr></table></td></tr>
+
+  <tr><td style="padding:8px 32px 32px 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td align="center" bgcolor="#1c2541" style="background-color:#1c2541;border-radius:6px;">
+        <a th:href="${tripUrl}" href="https://wanderhost.in/trips" style="display:block;padding:16px 24px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:20px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:6px;">View your trip</a>
+      </td>
+    </tr></table>
+  </td></tr>
+  <tr><td style="background-color:#1c2541;padding:20px 32px;border-radius:0 0 4px 4px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:20px;color:#c9cedf;">
+    WanderHost, Bengaluru. You get this email because you have a booking with us.<br>
+    Questions? Reply to this email.<br>
+    WanderHost is a portfolio project. No real bookings or payments.
+  </td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light only">
+<title th:text="${subject}">Your refund of ₹25,883 has started</title>
+</head>
+<body style="margin:0;padding:0;background-color:#efece6;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#efece6;font-size:1px;line-height:1px;">Your refund is on its way. Here is how we worked it out.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#efece6;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;border-radius:4px;">
+  <tr><td style="padding:24px 32px 18px 32px;border-bottom:1px solid #dcd8cf;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td align="left" valign="bottom" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="width:36px;height:3px;line-height:3px;font-size:3px;background-color:#e8a33d;border-radius:2px;">&nbsp;</td></tr></table>
+        <a href="https://wanderhost.in" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:22px;font-weight:800;color:#1c2541;text-decoration:none;letter-spacing:-0.3px;line-height:28px;">WanderHost</a>
+      </td>
+      <td align="right" valign="bottom" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:16px;color:#5c6175;">Subject: <span th:text="${subject}">Your refund of ₹25,883 has started</span></td>
+    </tr></table>
+  </td></tr>
+  <tr><td style="padding:28px 32px 8px 32px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
+    <p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#1c2541;"><span style="color:#1c2541;font-size:10px;vertical-align:middle;">&#9679;</span>&nbsp;Refund started</p>
+    <h1 style="margin:0 0 16px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:34px;line-height:38px;font-weight:800;color:#1c2541;letter-spacing:-0.5px;"><span th:text="${refundAmount}">&#8377;25,883</span> is on its way back to you</h1>
+    <p style="margin:0 0 24px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:25px;color:#4a4f63;">You cancelled booking <span th:text="${bookingId}">WH-48213</span> at <span th:text="${stayTitle}">Casa Azul</span>. Here is how we worked out the refund.</p>
+  </td></tr>
+<tr><td style="padding:0 32px 8px 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:2px solid #1c2541;"><tr><td style="padding:18px 0 4px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:48px;line-height:52px;font-weight:800;color:#1f6b4a;letter-spacing:-1px;" th:text="${refundAmount}">&#8377;25,883</td></tr><tr><td style="padding:0 0 12px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:22px;color:#1c2541;"><span th:text="${refundTarget}">to Visa ending 1111, in 5 to 10 working days</span></td></tr></table></td></tr>
+<tr><td style="padding:0 32px 8px 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td style="padding:7px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#4a4f63;border-bottom:1px dotted #b9b4a8;" th:text="${lines[0].label}">You paid</td><td align="right" style="padding:7px 0 7px 12px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#1c2541;white-space:nowrap;border-bottom:1px dotted #b9b4a8;" th:text="${lines[0].amount}">&#8377;53,123</td></tr>
+<tr><td style="padding:7px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#4a4f63;border-bottom:1px dotted #b9b4a8;" th:text="${lines[1].label}">Nights, half back</td><td align="right" style="padding:7px 0 7px 12px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#1c2541;white-space:nowrap;border-bottom:1px dotted #b9b4a8;" th:text="${lines[1].amount}">&#8377;20,160</td></tr>
+<tr><td style="padding:7px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#4a4f63;border-bottom:1px dotted #b9b4a8;" th:text="${lines[2].label}">Extra guest fee, half back</td><td align="right" style="padding:7px 0 7px 12px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#1c2541;white-space:nowrap;border-bottom:1px dotted #b9b4a8;" th:text="${lines[2].amount}">&#8377;1,750</td></tr>
+<tr><td style="padding:7px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#4a4f63;border-bottom:1px dotted #b9b4a8;" th:text="${lines[3].label}">Cleaning fee, all back</td><td align="right" style="padding:7px 0 7px 12px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#1c2541;white-space:nowrap;border-bottom:1px dotted #b9b4a8;" th:text="${lines[3].amount}">&#8377;1,200</td></tr>
+<tr><td style="padding:7px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#4a4f63;border-bottom:1px dotted #b9b4a8;" th:text="${lines[4].label}">GST on the refunded part</td><td align="right" style="padding:7px 0 7px 12px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:#1c2541;white-space:nowrap;border-bottom:1px dotted #b9b4a8;" th:text="${lines[4].amount}">&#8377;2,773</td></tr>
+<tr><td style="padding:7px 0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#1c2541;">Not refunded</td><td align="right" style="padding:7px 0 7px 12px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#a3241b;white-space:nowrap;" th:text="${notRefunded}">&#8377;27,240</td></tr>
+</table></td></tr>
+<tr><td style="padding:8px 32px 20px 32px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:21px;color:#5c6175;" th:text="${policyNote}">You cancelled after 7 Jan, 14:00. The Moderate policy gives back half of the nightly price after that date.</td></tr>
+
+  <tr><td style="padding:8px 32px 32px 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td align="center" bgcolor="#1c2541" style="background-color:#1c2541;border-radius:6px;">
+        <a th:href="${tripUrl}" href="https://wanderhost.in/trips" style="display:block;padding:16px 24px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:20px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:6px;">See the refund in your trip</a>
+      </td>
+    </tr></table>
+  </td></tr>
+  <tr><td style="background-color:#1c2541;padding:20px 32px;border-radius:0 0 4px 4px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:20px;color:#c9cedf;">
+    WanderHost, Bengaluru. You get this email because you have a booking with us.<br>
+    Questions? Reply to this email.<br>
+    WanderHost is a portfolio project. No real bookings or payments.
+  </td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

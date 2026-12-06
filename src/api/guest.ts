@@ -89,7 +89,7 @@ export function useCancelBooking(id: string) {
 export function useSubmitReview() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (body: { bookingId: string; rating: number; ratings: RatingBreakdown; text: string; privateNote?: string }) =>
+    mutationFn: (body: { bookingId: string; rating: number; ratings: Partial<RatingBreakdown>; text: string; privateNote?: string }) =>
       api('/reviews', { method: 'POST', body }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['trips'] })
@@ -100,7 +100,7 @@ export function useSubmitReview() {
 
 export function useReportProblem() {
   return useMutation({
-    mutationFn: (body: { bookingId: string; category: string; description: string }) => api<{ id: string }>('/disputes', { method: 'POST', body }),
+    mutationFn: (body: { bookingId: string; category: string; description: string; photos?: number }) => api<{ id: string }>('/disputes', { method: 'POST', body }),
   })
 }
 
