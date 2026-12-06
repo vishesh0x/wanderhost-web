@@ -19,7 +19,10 @@ const DAY = /^\d{4}-\d{2}-\d{2}$/
 export function readTrip(sp: URLSearchParams): TripQuery {
   const ci = sp.get('checkIn') ?? undefined
   const co = sp.get('checkOut') ?? undefined
-  const valid = ci && co && DAY.test(ci) && DAY.test(co) && co > ci
+  // A check-in alone is valid: the user picked it and the calendar now waits
+  // for the check-out. A check-out needs a check-in before it.
+  const inOk = !!ci && DAY.test(ci)
+  const outOk = inOk && !!co && DAY.test(co) && co > ci!
   const n = (k: string, def: number) => {
     const v = Number(sp.get(k))
     return Number.isFinite(v) && v >= 0 ? Math.min(v, 16) : def
@@ -29,8 +32,8 @@ export function readTrip(sp: URLSearchParams): TripQuery {
   const adults = sp.has('adults') ? Math.max(1, n('adults', 2)) : total ? Math.max(1, n('guests', 2)) : 2
   return {
     location: sp.get('location') ?? '',
-    checkIn: valid ? ci : undefined,
-    checkOut: valid ? co : undefined,
+    checkIn: inOk ? ci : undefined,
+    checkOut: outOk ? co : undefined,
     guests: { adults, children: n('children', 0), infants: n('infants', 0), pets: n('pets', 0) },
   }
 }

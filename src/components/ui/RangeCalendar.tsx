@@ -56,30 +56,48 @@ export function RangeCalendar({ value, onChange, blocked = [], minNights = 1, ma
     return addDays(value.checkIn, maxNights)
   }, [value.checkIn, value.checkOut, blockedSet, maxNights])
 
+  /** A day that can be check-out for the current check-in. */
+  function validOut(d: string) {
+    if (!pickingOut) return false
+    const ci = value.checkIn!
+    return d > ci && d >= addDays(ci, minNights) && (limit === null || d <= limit)
+  }
+
+  /** A day that can start a stay: not past, and its night is free. */
+  function canStart(d: string) {
+    return d >= t && !blockedSet.has(d)
+  }
+
   function state(d: string) {
     const past = d < t
     const isBlocked = blockedSet.has(d)
     const { checkIn, checkOut } = value
-    const end = checkOut ?? (pickingOut ? hover : null)
+    const end = checkOut ?? (pickingOut && hover && validOut(hover) ? hover : null)
     const inRange = !!checkIn && !!end && d > checkIn && d < end
     const isStart = d === checkIn
-    const isEnd = d === checkOut || (pickingOut && d === hover && hover! > checkIn!)
-    let disabled = past
-    if (pickingOut) {
-      disabled = past || d <= checkIn! || (limit !== null && d > limit) || d < addDays(checkIn!, minNights)
-    } else {
-      disabled = past || isBlocked
-    }
+    const isEnd = d === checkOut || (pickingOut && d === hover && validOut(d))
+    // Any free day can start a new stay, so the user can always change the
+    // check-in without clearing first. While a check-in is set, valid
+    // check-out days are also open, even a booked day (its night is not used).
+    const disabled = pickingOut ? !(validOut(d) || canStart(d)) : !canStart(d)
     const tooShort = pickingOut && d > checkIn! && d < addDays(checkIn!, minNights) && !past
     return { past, isBlocked, inRange, isStart, isEnd, disabled, tooShort }
   }
 
   function select(d: string) {
-    const { checkIn, checkOut } = value
-    if (!checkIn || checkOut) return onChange({ checkIn: d, checkOut: undefined })
-    if (d <= checkIn) return onChange({ checkIn: d, checkOut: undefined })
-    onChange({ checkIn, checkOut: d })
+    if (validOut(d)) return onChange({ checkIn: value.checkIn, checkOut: d })
+    if (canStart(d)) return onChange({ checkIn: d, checkOut: undefined })
   }
+
+  /** Text under the calendar: what to do next. */
+  const noOutFits = pickingOut && limit !== null && limit < addDays(value.checkIn!, minNights)
+  const hint = !value.checkIn
+    ? 'Pick your check-in day.'
+    : !value.checkOut
+      ? noOutFits
+        ? `No check-out fits after ${fmtDate(value.checkIn)}. The next night is booked and the minimum stay is ${minNights} nights. Pick another check-in day.`
+        : `Pick your check-out day${minNights > 1 ? `. The minimum stay is ${minNights} nights` : ''}. Or pick another check-in day.`
+      : null
 
   const monthList = Array.from({ length: months }, (_, i) => addMonths(start, i))
   const canPrev = start > monthStart(t)
@@ -123,12 +141,13 @@ export function RangeCalendar({ value, onChange, blocked = [], minNights = 1, ma
                         onClick={() => select(d)}
                         onMouseEnter={() => setHover(d)}
                         onMouseLeave={() => setHover(null)}
-                        title={s.tooShort ? `Minimum stay is ${minNights} nights` : undefined}
+                        title={s.tooShort ? `The minimum stay is ${minNights} nights. Click to start a new stay here.` : undefined}
                         className={cn(
                           'flex h-10 w-full max-w-11 items-center justify-center rounded-md text-[14px] tabular transition-colors',
                           sel && 'bg-marigold font-bold text-ink',
                           !sel && !s.disabled && 'hover:bg-stone-deep',
                           s.disabled && !sel && 'cursor-not-allowed text-[#9A9CA8]',
+                          s.tooShort && !sel && !s.disabled && 'text-ink-2',
                           s.isBlocked && !sel && 'line-through decoration-[#9A9CA8]',
                           d === t && !sel && 'font-bold underline decoration-marigold decoration-2 underline-offset-4',
                         )}
@@ -143,6 +162,11 @@ export function RangeCalendar({ value, onChange, blocked = [], minNights = 1, ma
           )
         })}
       </div>
+      {hint ? (
+        <p aria-live="polite" className={cn('mt-4 text-[13px]', noOutFits ? 'font-medium text-warning' : 'text-ink-2')}>
+          {hint}
+        </p>
+      ) : null}
     </div>
   )
 }
