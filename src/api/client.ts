@@ -99,7 +99,17 @@ export function buildQuery(query: RequestOptions['query']): string {
   return s ? `?${s}` : ''
 }
 
+/**
+ * The app renders at once; API calls wait here until the mock API (MSW) is
+ * ready. With the real backend this promise is already resolved.
+ */
+let ready: Promise<unknown> = Promise.resolve()
+export function setApiReady(p: Promise<unknown>) {
+  ready = p
+}
+
 export async function api<T>(path: string, opts: RequestOptions = {}): Promise<T> {
+  await ready
   const { body, query, idempotencyKey, skipAuthHandler, headers, ...rest } = opts
   const h = new Headers(headers)
   h.set('Accept', 'application/json, application/problem+json')

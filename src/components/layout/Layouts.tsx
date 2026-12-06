@@ -22,7 +22,9 @@ export function GuestLayout({ showSearch = true }: { showSearch?: boolean }) {
       </a>
       <GuestHeader showSearch={showSearch} />
       <AccountStateBanner />
-      <main id="main" className="flex-1">
+      {/* min-h-dvh: the footer starts below the fold, so it does not move
+          while a page loads (Lighthouse CLS). */}
+      <main id="main" className="min-h-dvh flex-1">
         <Suspense fallback={<PageLoader />}>
           <Outlet />
         </Suspense>

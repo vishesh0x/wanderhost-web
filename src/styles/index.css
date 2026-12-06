@@ -100,6 +100,17 @@
   }
 }
 
+/* Pre-rendered page text (scripts/prerender.mjs) is for crawlers. People see
+   the app, which replaces it, so hide it visually to avoid a layout shift. */
+.prerender {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 @utility font-display {
   font-family: var(--font-display);
   font-stretch: 78%;
@@ -154,15 +165,15 @@
   letter-spacing: -0.01em;
 }
 
-/* Skeleton shimmer. Stops for users who ask for less motion. */
-@keyframes wh-shimmer {
-  from { background-position: -200% 0; }
-  to { background-position: 200% 0; }
+/* Skeleton pulse. Opacity only, so the browser composites it on the GPU.
+   Stops for users who ask for less motion. */
+@keyframes wh-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
 }
 @utility skeleton {
-  background: linear-gradient(90deg, var(--color-stone) 25%, #f6f4f0 50%, var(--color-stone) 75%);
-  background-size: 200% 100%;
-  animation: wh-shimmer 1.4s ease-in-out infinite;
+  background: var(--color-stone);
+  animation: wh-pulse 1.4s ease-in-out infinite;
   border-radius: var(--radius-sm);
 }
 

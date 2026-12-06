@@ -49,13 +49,14 @@ export function suggestDates(s: Stay, checkIn: string, checkOut: string, guests:
 
 export const publicHandlers = [
   http.get('/api/destinations', async ({ request }) => {
-    await wait(60, 140)
+    await wait(30, 80)
     const q = (new URL(request.url).searchParams.get('q') ?? '').toLowerCase()
     return HttpResponse.json(destinations.filter((d) => d.name.toLowerCase().includes(q)).slice(0, 6))
   }),
 
   http.get('/api/stays/featured', async ({ request }) => {
-    await wait()
+    // Short delay: this feeds the first screen of the home page.
+    await wait(40, 120)
     const sp = new URL(request.url).searchParams
     const checkIn = sp.get('checkIn')
     const checkOut = sp.get('checkOut')

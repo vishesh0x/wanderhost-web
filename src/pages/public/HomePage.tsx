@@ -20,6 +20,9 @@ function nextWeekend() {
   return { checkIn, checkOut: addDays(checkIn, 3) }
 }
 
+/** Same image as the hero stay's cover. Preloaded by scripts/prerender.mjs. */
+const HERO_PHOTO = { id: 'hero', caption: 'Pool and garden, late afternoon', tint: '#B8C2CF', url: '/images/stays/casa-azul/1.svg' }
+
 export default function HomePage() {
   const { trip } = useTripQuery()
   const { user, requireAuth } = useAuth()
@@ -64,8 +67,10 @@ export default function HomePage() {
               </div>
             </Link>
           ) : (
+            // Show the hero image at once (it is the largest thing on the
+            // first screen); only the text waits for the API.
             <div aria-hidden="true">
-              <Skeleton className="aspect-[4/5] rounded-sm" />
+              <PhotoBox photo={HERO_PHOTO} ratio="aspect-[4/5]" priority />
               <Skeleton className="mt-3 h-10 w-full" />
             </div>
           )}

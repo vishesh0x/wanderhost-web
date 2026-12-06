@@ -210,6 +210,7 @@ export function PhotoBox({
           alt={photo!.caption}
           sizes={sizes}
           loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : 'auto'}
           decoding="async"
           onError={() => setFailed(true)}
           className="absolute inset-0 size-full object-cover"

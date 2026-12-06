@@ -16,7 +16,7 @@ import LegalPage from '@/pages/system/LegalPage'
  */
 
 // Public
-const HomePage = lazy(() => import('@/pages/public/HomePage'))
+import HomePage from '@/pages/public/HomePage'
 const SearchPage = lazy(() => import('@/pages/public/SearchPage'))
 const StayPage = lazy(() => import('@/pages/public/StayPage'))
 const HostProfilePage = lazy(() => import('@/pages/public/HostProfilePage'))

@@ -16,6 +16,8 @@ export interface StaticRoute {
   jsonLd: object[]
   /** Plain HTML for the page body. No scripts. */
   body: string
+  /** The image of the first screen, preloaded with high priority. */
+  preloadImage?: string
   priority: number
 }
 
@@ -53,6 +55,7 @@ export function staticRoutes(): StaticRoute[] {
     path: '/',
     title: '',
     priority: 1,
+    preloadImage: stays.find((s) => s.id === 'casa-azul')?.photos[0]?.url,
     description: 'WanderHost is a demo short-stay rental app for India: homes, cottages and rooms with all-in prices. Built with React and Spring Boot.',
     jsonLd: [...siteJsonLd(), faqJsonLd(FAQ)],
     body: frame(`<h1 class="text-title-1">The price you see is the price you pay.</h1>

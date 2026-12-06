@@ -7,7 +7,7 @@
  * Usage: node scripts/prerender.mjs   (runs from `npm run build`)
  */
 import { createServer } from 'vite'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 
 const DIST = 'dist'
@@ -17,7 +17,14 @@ const vite = await createServer({ server: { middlewareMode: true, hmr: false }, 
 try {
   const { staticRoutes, llmsTxt, pageTitle } = await vite.ssrLoadModule('/src/seo/routes.ts')
   const { absolute, describe, OG_IMAGE, SITE_URL } = await vite.ssrLoadModule('/src/seo/site.ts')
-  const template = await readFile(join(DIST, 'index.html'), 'utf8')
+  // Preload the fonts that the first screen needs (Latin text, ₹ is in latin-ext),
+  // so the title does not wait for the CSS to find them.
+  const assets = await readdir(join(DIST, 'assets'))
+  const fonts = assets.filter((f) => /^(anybody-latin(-ext)?-standard-normal|schibsted-grotesk-latin-wght-normal)-.*\.woff2$/.test(f))
+  const preload = fonts.map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`).join('\n    ')
+  let template = await readFile(join(DIST, 'index.html'), 'utf8')
+  template = template.replace('</head>', `    ${preload}\n  </head>`)
+  // index.html is also the SPA fallback (/trips, /host …), so every page gets these.
   const routes = staticRoutes()
 
   for (const r of routes) {
@@ -35,6 +42,7 @@ try {
       `<meta data-prerender property="og:url" content="${esc(url)}" />`,
       `<meta data-prerender property="og:image" content="${esc(OG_IMAGE)}" />`,
       `<meta data-prerender name="twitter:card" content="summary_large_image" />`,
+      ...(r.preloadImage ? [`<link data-prerender rel="preload" as="image" href="${esc(r.preloadImage)}" fetchpriority="high" />`] : []),
       ...r.jsonLd.map((j) => `<script data-prerender type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`),
     ].join('\n    ')
 
@@ -55,6 +63,7 @@ ${routes.map((r) => `  <url><loc>${esc(absolute(r.path))}</loc><lastmod>${today}
 `
   await writeFile(join(DIST, 'sitemap.xml'), sitemap)
   await writeFile(join(DIST, 'llms.txt'), llmsTxt())
+  console.log(`prerender: preloaded ${fonts.length} fonts`)
   console.log(`prerender: ${routes.length} pages, sitemap.xml and llms.txt for ${SITE_URL}`)
 } finally {
   await vite.close()
