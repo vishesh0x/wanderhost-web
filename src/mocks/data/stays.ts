@@ -40,7 +40,9 @@ export const hosts: Host[] = [
 type StayIn = Omit<Stay, 'rules' | 'availability' | 'status' | 'createdAt' | 'updatedAt' | 'blocked'> &
   Partial<Pick<Stay, 'rules' | 'availability' | 'status' | 'blocked'>>
 function stay(s: StayIn): Stay {
-  return { ...base, ...s, rules: { ...base.rules, ...s.rules }, availability: { ...base.availability, ...s.availability }, blocked: s.blocked ?? [] }
+  // Drawn sample images from scripts/art/generate.mjs (no stock photos).
+  const photos = s.photos.map((p, i) => ({ ...p, url: `/images/stays/${s.id}/${i + 1}.svg` }))
+  return { ...base, ...s, photos, rules: { ...base.rules, ...s.rules }, availability: { ...base.availability, ...s.availability }, blocked: s.blocked ?? [] }
 }
 
 export const stays: Stay[] = [
