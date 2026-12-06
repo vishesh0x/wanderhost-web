@@ -15,3 +15,4 @@ Disallow: /forgot-password
 Disallow: /reset-password
 
 Sitemap: https://wh.visheshraghuvanshi.in/sitemap.xml
+Agentmap: https://wh.visheshraghuvanshi.in/.well-known/ard.json

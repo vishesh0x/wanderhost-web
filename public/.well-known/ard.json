@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:wh.visheshraghuvanshi.in:docs:site-guide",
+      "displayName": "WanderHost project guide (demo, not a real booking service)",
+      "type": "text/markdown",
+      "url": "https://wh.visheshraghuvanshi.in/llms.txt",
+      "description": "Plain-text guide to WanderHost, a portfolio demo of a short-stay rental app for India. It lists the public pages and the tech stack. No real bookings or payments happen.",
+      "representativeQueries": [
+        "what is the WanderHost project",
+        "which sample stays does the WanderHost demo show",
+        "what tech stack does WanderHost use"
+      ],
+      "tags": ["demo", "portfolio", "short-stay rental", "india"]
+    },
+    {
+      "identifier": "urn:air:wh.visheshraghuvanshi.in:docs:sitemap",
+      "displayName": "WanderHost demo sitemap",
+      "type": "application/xml",
+      "url": "https://wh.visheshraghuvanshi.in/sitemap.xml",
+      "description": "All public pages of the WanderHost demo: home, search, sample stays and sample hosts.",
+      "representativeQueries": [
+        "list the pages of the WanderHost demo",
+        "find the sample stay pages on WanderHost"
+      ]
+    }
+  ]
+}

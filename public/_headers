@@ -4,8 +4,10 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://api.wh.visheshraghuvanshi.in; worker-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Cross-Origin-Opener-Policy: same-origin
+  Link: </.well-known/ard.json>; rel="ard"
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://api.wh.visheshraghuvanshi.in https://cloudflareinsights.com; worker-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
 
 # Hashed build files never change.
 /assets/*
@@ -14,3 +16,8 @@
 # The mock service worker must update at once.
 /mockServiceWorker.js
   Cache-Control: no-cache
+
+# ARD manifest for AI agents (https://agenticresourcediscovery.org)
+/.well-known/ard.json
+  Content-Type: application/ard+json
+  Access-Control-Allow-Origin: *
