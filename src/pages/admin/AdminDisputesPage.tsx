@@ -15,7 +15,10 @@ export default function AdminDisputesPage() {
 
   function set(next: Record<string, string>) {
     const n = new URLSearchParams(sp)
-    for (const [k, v] of Object.entries(next)) (v ? n.set(k, v) : n.delete(k))
+    for (const [k, v] of Object.entries(next)) {
+      if (v) n.set(k, v)
+      else n.delete(k)
+    }
     setSp(n, { replace: true })
   }
 

@@ -3,9 +3,9 @@ import { Link, useParams } from 'react-router'
 import { isApiError } from '@/api/client'
 import { useAdminDispute, useAskDispute, useResolveDispute, type AdminDisputeDetail } from '@/api/admin'
 import { Banner, Button, Icon, KeyValue, Modal, PhotoBox, RadioCard, ReceiptLines, Skeleton, Status, TextArea, TextField, disputeStatus, useToast } from '@/components/ui'
-import { CATEGORY_LABELS, DecisionPanel, SectionTitle, deadlineText, duration, stamp } from '@/components/admin/parts'
+import { CATEGORY_LABELS, DecisionPanel, SectionTitle, deadlineText, stamp } from '@/components/admin/parts'
 import { QueryError } from '@/pages/system/QueryState'
-import { dateRange, inr, num } from '@/lib/format'
+import { ago, dateRange, inr, num } from '@/lib/format'
 
 type Kind = 'FULL' | 'PARTIAL' | 'NONE'
 
@@ -84,7 +84,7 @@ function Detail({ d }: { d: AdminDisputeDetail }) {
             <Status tone={s.tone}>
               {dispute.status === 'AWAITING_PARTY' && d.waitingOn ? `Waiting for ${d.waitingOn}` : s.label}
             </Status>
-            {!done ? <span className="text-[14px] text-ink-2">{duration(Date.now() - new Date(dispute.openedAt).getTime())} old</span> : null}
+            {!done ? <span className="text-[14px] text-ink-2">{ago(dispute.openedAt)} old</span> : null}
           </div>
           <h1 className="text-title-1 text-balance">{dispute.id}: {CATEGORY_LABELS[dispute.category].toLowerCase()}</h1>
           <p className="mt-3 max-w-2xl text-[16px] text-ink-2">
