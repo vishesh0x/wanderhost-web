@@ -43,8 +43,14 @@ export default function ReceiptPage() {
 
   return (
     <div className="mx-auto max-w-[880px] px-4 pb-20 pt-6 sm:px-8 print:max-w-none print:p-0">
-      {/* Hide the app header and footer when printing. */}
-      <style>{`@media print { header, footer, nav { display: none !important } body { background: #fff } }`}</style>
+      {/* Print: hide the app chrome, and give the page real margins so the
+          receipt does not touch the paper edges. */}
+      <style>{`@page { size: A4; margin: 18mm 16mm 20mm; }
+@media print {
+  body > div header:not(article header), footer, nav { display: none !important }
+  html, body { background: #fff; font-size: 13px; }
+  #main { padding: 0 !important; }
+}`}</style>
 
       <div className="mb-8 flex flex-wrap items-center justify-between gap-3 print:hidden">
         <Link to={`/trips/${b.id}`} className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold underline underline-offset-4">
@@ -102,13 +108,13 @@ export default function ReceiptPage() {
 
         <hr className="mt-8 border-0 border-t border-hairline" />
 
-        <div className="mt-8 max-w-[560px]">
+        <div className="mt-8 max-w-[560px] print:max-w-none">
           <ReceiptLines lines={b.quote.lines} total={b.quote.total} totalLabel="Total paid" />
           {gst ? <p className="mt-4 text-[13px] text-ink-2">GST of {gst.label.replace(/\D+/g, '') || '12'}% is {inr(gst.amount)}. It applies to the stay price, the cleaning fee and extra guest fees.</p> : null}
         </div>
 
         {refund ? (
-          <div className="mt-8 max-w-[560px] border-t border-hairline pt-6">
+          <div className="mt-8 max-w-[560px] border-t border-hairline pt-6 print:max-w-none">
             <h2 className="text-title-3">Refund</h2>
             <dl className="mt-3 flex flex-col gap-2 text-[15px]">
               <div className="flex items-baseline justify-between gap-4">
@@ -126,7 +132,7 @@ export default function ReceiptPage() {
           </div>
         ) : null}
 
-        <p className="mt-10 text-[13px] text-muted print:mt-6">WanderHost. Every price includes fees and GST. Questions: support@wanderhost.in.</p>
+        <p className="mt-10 border-t border-hairline pt-4 text-[13px] text-muted print:mt-8">WanderHost is a portfolio project. This receipt is sample data, not a tax invoice. Every price includes fees and GST.</p>
       </article>
     </div>
   )
